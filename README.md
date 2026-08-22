@@ -1,4 +1,5 @@
 # MERN Auth & Chat App
+# by Hrutik Yerole
 
 ### NodeJS - Express - JWT -  Socket.io - MongoDB - React - React Router - Context API - TailwindCSS
 
