@@ -14,6 +14,11 @@ const useConversation = create((set) => ({
           : updater,
     })),
 
+  // used when loading an older page of chat history — adds it to the
+  // front of the list without touching what's already on screen
+  prependMessages: (olderMessages) =>
+    set((state) => ({ messages: [...olderMessages, ...state.messages] })),
+
   updateMessageStatus: (messageId, newStatus) =>
     set((state) => ({
       messages: state.messages.map((msg) => {

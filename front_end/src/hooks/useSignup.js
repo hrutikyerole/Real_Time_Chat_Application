@@ -48,7 +48,7 @@ const useSignup = () => {
       localStorage.setItem("chat_user", JSON.stringify(data));
 
       // Context
-     
+
       setAuthUser(data)
 
     } catch (error) {
@@ -79,7 +79,11 @@ function handleInputErrors({
     return false;
   }
   if (password.length < 6) {
+    // previously this toast fired but signup still went ahead — the
+    // missing `return false` meant a sub-6-character password was
+    // rejected only in the message, not in behavior
     toast.error("Password must be at least 6 character");
+    return false;
   }
 
   return true;

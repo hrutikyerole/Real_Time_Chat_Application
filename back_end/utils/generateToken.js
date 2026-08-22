@@ -1,7 +1,6 @@
 const jwt = require("jsonwebtoken");
-const secretKey = "manish@123"; // can store in .env file
 
-// crete token
+// create token and attach it to the response as an httpOnly cookie
 function generateTokenAndSetcookie(userId, res) {
   const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
     expiresIn: "15d",
@@ -9,8 +8,9 @@ function generateTokenAndSetcookie(userId, res) {
 
   res.cookie("jwt", token, {
     maxAge: 15 * 24 * 60 * 60 * 1000,
-    httpOly: true, // prevent xss attacks cross-side scripting attack
-    sameSite: "strict", // CSRF attacks corss-side request forgery attacks
+    httpOnly: true, // JS on the page can't read this cookie (mitigates XSS token theft)
+    sameSite: "strict", // browser won't attach this cookie on cross-site requests (mitigates CSRF)
+    secure: process.env.NODE_ENV === "production", // only sent over HTTPS once deployed
   });
 }
 
